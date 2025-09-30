@@ -1,13 +1,28 @@
-﻿using Microsoft.SemanticKernel;
+﻿using MeetingNotesSumarizerConsole.Services;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
-var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
+var configuration = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
 
-if (string.IsNullOrEmpty(apiKey))
-{
-  Console.WriteLine("Please set the OPENAI_API_KEY environment variable.");
-  return;
-}
+var services = new ServiceCollection()
+  .AddSingleton<IConfiguration>(configuration)
+  .AddSingleton<SemanticKernelService>()
+  .AddSingleton<MeetingNotesService>()
+  .BuildServiceProvider();
 
-var builder = Kernel.CreateBuilder();
-builder.AddOpenAIChatCompletion("gpt-4o", apiKey);
-var kernel = builder.Build();
+var meetingNotesService = services.GetRequiredService<MeetingNotesService>();
+
+string meetingNotes = File.ReadAllText("meeting_note.txt");
+
+var result = await meetingNotesService.ProcessMeetingNotesAsync(meetingNotes);
+
+Console.WriteLine("=== MEETING SUMMARY ===");
+Console.WriteLine(result.Summary);
+
+Console.WriteLine("\n=== ACTION ITEMS ===");
+foreach (var item in result.ActionItems)
+  Console.WriteLine($"- {item}");
+
+Console.WriteLine("\n=== DECISIONS ===");
+foreach (var decision in result.Decisions)
+  Console.WriteLine($"- {decision}");

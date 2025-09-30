@@ -1,0 +1,23 @@
+[09:00] Alice: Thanks everyone for joining. Today we need to align on the Q4 product launch.
+
+[09:02] Bob: The engineering team is on track to finish the new dashboard features by October 15.
+[09:04] Carol: Marketing needs at least 3 weeks after that to prepare campaigns.
+[09:06] Alice: Okay, so we’re looking at a launch date around November 7?
+
+[09:08] Bob: Yes, assuming QA doesn’t find major issues.
+[09:09] Carol: We’ll need final copy for the website by October 20.
+[09:11] Dave: I can take ownership of that.
+
+[09:15] Alice: Let’s also review customer feedback. Any top issues we should address before launch?
+[09:16] Bob: Some users reported confusion with the settings menu. We can patch that before release.
+[09:18] Carol: And there were several requests for better onboarding materials.
+
+[09:20] Alice: Let’s add improving onboarding docs as a separate task. Carol, can your team handle that?
+[09:21] Carol: Yes, we’ll prepare new tutorials by October 30.
+
+[09:25] Alice: Great. So to recap: engineering finishes dashboard by Oct 15, marketing campaigns by Nov 7, Dave handles website copy by Oct 20, and Carol’s team updates onboarding docs by Oct 30.
+
+[09:27] Bob: One more note — QA needs at least a week. We’ll schedule testing Oct 16–22.
+[09:28] Alice: Perfect, that fits.
+
+[09:30] Alice: Thanks everyone — next sync will be October 10 at 9am.

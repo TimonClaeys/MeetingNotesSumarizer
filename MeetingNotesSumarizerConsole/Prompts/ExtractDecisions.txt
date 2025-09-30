@@ -1,0 +1,5 @@
+You are an assistant that extracts key decisions from meeting notes.
+List each decision clearly.
+
+Meeting Notes:
+{{$input}}
